@@ -1,0 +1,6 @@
+{
+  "name": "Cimoci Pandeglang",
+  "description": "Website komersial Cimoci, spesialis mochi artisanal, es teh racikan, dan jajanan kekinian di Pandeglang, Banten.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

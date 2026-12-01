@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-wordmark: "Playpen Sans", cursive, sans-serif;
+  --font-script: "Kaushan Script", cursive;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-cream: #FDF4EF;
+  --color-cream-soft: #FBF0EA;
+  --color-peach-card: #F8E6DD;
+  --color-terracotta: #E85535;
+  --color-terracotta-hover: #D44627;
+  --color-lime-zest: #DCE35B;
+  --color-espresso: #241C18;
+  --color-espresso-muted: #5C4E47;
+}
+
+@layer base {
+  html, body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-espresso);
+    background-color: var(--color-cream);
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-wordmark {
+  font-family: var(--font-wordmark);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.headline-tight {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes photo-turntable {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marquee-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 34s linear infinite;
+}
+
+.animate-marquee-up {
+  animation: marquee-up 28s linear infinite;
+}
+
+.animate-marquee-down {
+  animation: marquee-down 30s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right,
+.marquee-col:hover .animate-marquee-up,
+.marquee-col:hover .animate-marquee-down {
+  animation-play-state: paused;
+}
+
+.animate-photo-spin {
+  animation: photo-turntable 16s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
